@@ -6,9 +6,11 @@ on their phones. It's built for up to about 200 people in one room.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ablueboyy/xmas-songguesser)
 
-422 songs can come up. Every ten questions are four Mandarin, three
-Japanese, one English, one Korean and one Taiwanese. To change the mix, edit `BLOCKS` at the top of
-`lib/questions.js`. The Christmas songs and the less famous Japanese ones are
+427 songs can come up. A ten-question game is three Mandarin, three Japanese,
+one English, one Korean, one Taiwanese, and always a Christmas song last.
+(Extreme mode has no last question, so it has no Christmas song and four
+Mandarin per ten.) To change the mix, edit `BLOCKS` at the top of
+`lib/questions.js`. Most Christmas songs and the less famous Japanese ones are
 benched with `ask: false` in `data/songs.js`; delete the flag to bring one back.
 
 There are two modes, picked in the lobby:
