@@ -6,10 +6,10 @@ on their phones. It's built for up to about 200 people in one room.
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ablueboyy/xmas-songguesser)
 
-The bank has 512 songs. Every ten questions are roughly three Japanese hits,
-three Christmas songs (one Japanese, the others English or Mandarin), two
-Mandarin, one English and one wildcard. To change the mix, edit `BLOCKS` at
-the top of `lib/questions.js`.
+422 songs can come up. Every ten questions are four Japanese, three Mandarin,
+one English and two wildcards. To change the mix, edit `BLOCKS` at the top of
+`lib/questions.js`. The Christmas songs and the less famous Japanese ones are
+benched with `ask: false` in `data/songs.js`; delete the flag to bring one back.
 
 There are two modes, picked in the lobby:
 
