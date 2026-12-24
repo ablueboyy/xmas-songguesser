@@ -439,6 +439,7 @@ function startCountdown(){
   G.lastOut = [];
   G.allWrong = false;
   if(G.mode === 'extreme') ensureQuestions();
+  else if(G.index === G.questions.length - 1) Q.finalePlayed(G.questions[G.index].id);
   G.phase = 'countdown';
   G.qStart = Date.now() + RULES.countdownMs;
   pushAll();
