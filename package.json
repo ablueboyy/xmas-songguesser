@@ -1,0 +1,21 @@
+{
+  "name": "xmas-songguesser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "聖誕猜歌王 — live multiplayer Christmas song quiz",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "loadtest": "node tools/loadtest.js",
+    "previews": "node tools/fetch-previews.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.21.3"
+  },
+  "repository": "github:ablueboyy/xmas-songguesser"
+}

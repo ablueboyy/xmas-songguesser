@@ -1,0 +1,84 @@
+/* Shared visual system: pine night, cream, gold, berry red. */
+:root{
+  color-scheme:dark;
+  --night:#081815; --deep:#0F2A24; --tide:#1C4A3E; --foam:#F6EBDD;
+  --bottle:#F3C969; --miss:#F0716F;
+  --berry:#C4313A; --wine:#6B222B;
+  --line:rgba(246,235,221,.16); --line-2:rgba(246,235,221,.32); --dim:rgba(246,235,221,.72);
+  --face:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+  --w-title:900; --w-strong:700; --w-item:600; --w-body:500; --w-quiet:400;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --r-touch:12px; --r-input:8px;
+  --ease:cubic-bezier(.2,.8,.3,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--face);font-weight:var(--w-body);
+  color:var(--foam);background:var(--night);
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;text-wrap:pretty;
+}
+/* the snowy village: top of the phone screens, foot of the projector lobby */
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:46vh;z-index:-3;
+  background:url("assets/village.svg") center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);
+  transition:opacity .4s ease;
+}
+body.dim::before{opacity:.07}
+/* fairy lights */
+body::after{
+  content:"";position:fixed;inset:0 0 auto;height:44px;z-index:-1;pointer-events:none;
+  background:url("assets/lights.svg") center top/auto 100% repeat-x;transition:opacity .4s ease;
+}
+body.dim::after{opacity:0}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+[hidden]{display:none !important}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--foam);outline-offset:3px;border-radius:var(--r-input)}
+
+.btn{
+  display:block;width:100%;padding:var(--s4);
+  background:var(--berry);color:#FFF8EE;border-radius:var(--r-touch);
+  font-weight:var(--w-strong);font-size:1.266rem;letter-spacing:.12em;
+  transition:transform 120ms var(--ease),background 160ms var(--ease);
+}
+.btn:active{transform:translateY(1px);background:#A8272F}
+.btn:disabled{background:rgba(246,235,221,.18);color:rgba(246,235,221,.4);cursor:not-allowed}
+.btn.ghost{background:none;border:1px solid var(--line-2);color:var(--foam);font-weight:var(--w-body)}
+.btn.ghost:active{border-color:var(--foam)}
+
+.rule{height:1px;background:var(--line);flex:none}
+.eyebrow{font-weight:var(--w-quiet);font-size:.75rem;color:var(--dim);letter-spacing:.1em}
+
+.opt{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:var(--s2) var(--s1);background:var(--tide);border-radius:var(--r-touch);
+  font-weight:var(--w-item);line-height:1.4;word-break:break-word;overflow:hidden;position:relative;
+  transition:transform 120ms var(--ease),opacity 200ms var(--ease),background 200ms var(--ease),box-shadow 200ms var(--ease);
+}
+/* red and green checkerboard; :where keeps it weaker than the states below */
+.opt:where(:nth-child(even)){background:var(--wine)}
+.opt.right{background:var(--bottle);color:var(--night)}
+.opt.wrong{background:none;box-shadow:inset 0 0 0 2px var(--miss);color:var(--miss)}
+.opt.fade{opacity:.22}
+@keyframes drop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid .opt{animation:drop 260ms var(--ease) backwards}
+.grid .opt:nth-child(1){animation-delay:0ms}   .grid .opt:nth-child(2){animation-delay:40ms}
+.grid .opt:nth-child(3){animation-delay:80ms}  .grid .opt:nth-child(4){animation-delay:60ms}
+.grid .opt:nth-child(5){animation-delay:100ms} .grid .opt:nth-child(6){animation-delay:140ms}
+.grid .opt:nth-child(7){animation-delay:120ms} .grid .opt:nth-child(8){animation-delay:160ms}
+.grid .opt:nth-child(9){animation-delay:200ms}
+
+.bar{height:3px;background:var(--line);overflow:hidden;flex:none;border-radius:2px}
+.bar i{display:block;height:100%;width:100%;background:var(--foam);transform-origin:left center}
+.bar i.hurry{background:var(--miss)}
+
+.spin{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--foam);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+
+.xmas{font-family:"Mountains of Christmas",var(--face);font-weight:700;color:var(--foam);letter-spacing:.04em}
